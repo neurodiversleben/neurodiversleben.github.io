@@ -23,6 +23,7 @@
 .lp-zwei .h2 { flex: 1 1 400px; font-size: clamp(30px, 3.2vw, 42px); }
 .lp-text { flex: 1 1 440px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 16px; font-size: 18px; color: var(--text-2); }
 .lp-text p { margin: 0; }
+.lp-block > .lp-text { flex: none; }
 
 .lp-liste { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .lp-liste li { background: var(--weiss); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 var(--linie); color: var(--text-2); }

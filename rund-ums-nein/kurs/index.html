@@ -89,6 +89,7 @@ input[type=text],input[type=email]{width:100%;font:16px var(--body);padding:13px
 .dl{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
 .btn{text-decoration:none}
 .btn.ghost{background:transparent;color:var(--lila);border:2px solid var(--lila)}
+.video.locked h2{opacity:.55}
 </style>
 </head>
 <body>
@@ -129,7 +130,21 @@ input[type=text],input[type=email]{width:100%;font:16px var(--body);padding:13px
 <script>
 /* YouTube-IDs der drei nicht gelisteten Videos hier eintragen, z. B. "dQw4w9WgXcQ" */
 var VIDEOS=["YZvdcePGipI","MR0R103A5lg","MlvmiOmAADk"];
-document.querySelectorAll(".frame").forEach(function(f){
+/* Schrittweise freischalten: Mail 1 verlinkt #video-1, Mail 2 #video-2, Mail 3 #video-3. Die hoechste Stufe wird im Browser gemerkt. */
+(function(){
+  var lvl=1, m=(location.hash||"").match(/video-(\d)/);
+  try{ lvl=Math.max(lvl,+(localStorage.getItem("rumsNeinLevel")||1)); }catch(e){}
+  if(m){ lvl=Math.max(lvl,+m[1]); try{ localStorage.setItem("rumsNeinLevel",String(lvl)); }catch(e){} }
+  window.addEventListener("hashchange",function(){ var h=(location.hash||"").match(/video-(\d)/); if(h && +h[1]>lvl) location.reload(); });
+  var txt={2:"Video 2 bekommst du morgen per Mail.",3:"Video 3 bekommst du in ein paar Tagen per Mail."};
+  for(var n=lvl+1;n<=3;n++){
+    var sec=document.getElementById("video-"+n); if(!sec) continue;
+    sec.querySelectorAll("p,.frame").forEach(function(el){ el.style.display="none"; });
+    var p=document.createElement("p"); p.className="note"; p.textContent=txt[n]; sec.appendChild(p);
+    sec.classList.add("locked"); sec.querySelector(".frame").removeAttribute("data-i");
+  }
+})();
+document.querySelectorAll(".frame[data-i]").forEach(function(f){
   var id=VIDEOS[+f.dataset.i];
   if(!id){ f.innerHTML='<div class="ph">Dieses Video kommt in Kürze.</div>'; return }
   f.innerHTML='<div class="ph">Das Video liegt auf YouTube. Wenn du es startest, lädt YouTube (Google) es und bekommt dabei Daten wie deine IP-Adresse. Mehr in der <a href="/datenschutz/" style="color:var(--lime)">Datenschutzerklärung</a>.<br><button class="btn" type="button">Video abspielen</button></div>';

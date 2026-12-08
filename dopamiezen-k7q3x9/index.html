@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dopamin statt Disziplin · Dein Kursbereich</title>
+<style>
+  /* Schriften kommen von deiner Website (/assets/fonts), kein Google Fonts */
+  @font-face{font-family:'More Sugar';font-weight:400;font-display:swap;src:url('/assets/fonts/more-sugar-regular.woff2') format('woff2')}
+  @font-face{font-family:'Gochi Hand';font-weight:400;font-display:swap;src:url('/assets/fonts/gochi-hand-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url('/assets/fonts/poppins-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url('/assets/fonts/poppins-latin-500-normal.woff2') format('woff2')}
+  @font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url('/assets/fonts/poppins-latin-600-normal.woff2') format('woff2')}
+  @font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url('/assets/fonts/poppins-latin-700-normal.woff2') format('woff2')}
+  :root{
+    --lila:#6000BA;
+    --limette:#D5F850;
+    --anthrazit:#2B2B33;
+    --offwhite:#FAF9F5;
+    --lila-hell:#EFE6FA;
+    --rand:#E6E3DA;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--offwhite);
+    color:var(--anthrazit);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{
+    background:var(--lila);
+    color:#fff;
+    padding:56px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;right:-80px;top:-80px;
+    width:260px;height:260px;border-radius:50%;
+    background:var(--limette);opacity:.18;
+  }
+  .brand{
+    font-size:13px;letter-spacing:.28em;text-transform:uppercase;
+    font-weight:600;opacity:.85;margin-bottom:18px;
+  }
+  h1{
+    font-family:'More Sugar','Gochi Hand',cursive;text-transform:uppercase;
+    font-weight:400;
+    font-size:clamp(34px,7vw,56px);
+    line-height:1.15;
+    margin-bottom:14px;
+  }
+  h1 .mark{
+    background:var(--limette);color:var(--anthrazit);
+    padding:0 .18em;border-radius:6px;
+  }
+  .sub{font-size:17px;max-width:560px;opacity:.95}
+
+  /* Willkommen */
+  .welcome{
+    background:#fff;border:1px solid var(--rand);border-radius:20px;
+    padding:28px;margin:-32px 0 40px;position:relative;z-index:2;
+    box-shadow:0 8px 30px rgba(43,43,51,.06);
+  }
+  .welcome h2{
+    font-family:'More Sugar','Gochi Hand',cursive;text-transform:uppercase;font-weight:400;
+    font-size:26px;color:var(--lila);margin-bottom:8px;
+  }
+  .welcome p+p{margin-top:10px}
+  .progress{
+    margin-top:20px;display:flex;align-items:center;gap:12px;
+    font-size:14px;font-weight:500;
+  }
+  .bar{flex:1;height:10px;background:var(--lila-hell);border-radius:99px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--lila);border-radius:99px;transition:width .4s}
+
+  /* Sections */
+  .section-title{
+    font-family:'More Sugar','Gochi Hand',cursive;text-transform:uppercase;font-weight:400;
+    font-size:30px;margin:8px 0 18px;
+  }
+  .section-title .mark{background:var(--limette);padding:0 .2em;border-radius:6px}
+
+  /* Session-Karten */
+  .session{
+    background:#fff;border:1px solid var(--rand);border-radius:20px;
+    padding:20px;margin-bottom:22px;
+  }
+  .session-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .num{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+    background:var(--limette);color:var(--anthrazit);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:17px;
+  }
+  .num.bonus{background:var(--lila);color:#fff;font-size:12px}
+  .session-head h3{font-size:18px;font-weight:600;line-height:1.3}
+  .session-head .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lila);font-weight:600}
+  .session-head .text{flex:1}
+
+  .video{
+    position:relative;width:100%;aspect-ratio:16/9;
+    border-radius:14px;overflow:hidden;background:var(--anthrazit);
+  }
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video button.play{
+    position:absolute;inset:0;width:100%;height:100%;
+    border:0;cursor:pointer;color:#fff;
+    background:linear-gradient(135deg,var(--lila) 0%,#3d0078 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    font-family:'Poppins',sans-serif;
+  }
+  .play-icon{
+    width:72px;height:72px;border-radius:50%;background:var(--limette);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s;
+  }
+  .video button.play:hover .play-icon{transform:scale(1.08)}
+  .play-icon::before{
+    content:"";margin-left:6px;
+    border-left:22px solid var(--anthrazit);
+    border-top:14px solid transparent;border-bottom:14px solid transparent;
+  }
+  .play-hint{font-size:12px;opacity:.75;max-width:80%;text-align:center}
+  .video .pending{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;opacity:.7;font-size:15px;
+  }
+
+  .done{
+    margin-top:14px;display:inline-flex;align-items:center;gap:10px;
+    font-size:14px;cursor:pointer;user-select:none;
+  }
+  .done input{
+    appearance:none;width:22px;height:22px;border:2px solid var(--lila);
+    border-radius:6px;cursor:pointer;position:relative;flex:0 0 auto;
+  }
+  .done input:checked{background:var(--lila)}
+  .done input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+    border:solid var(--limette);border-width:0 3px 3px 0;transform:rotate(45deg);
+  }
+
+  /* Downloads */
+  .downloads{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:48px}
+  @media (max-width:640px){.downloads{grid-template-columns:1fr}}
+  .dl{
+    background:var(--anthrazit);color:#fff;border-radius:20px;padding:24px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .dl.alt{background:var(--lila)}
+  .dl .tag{
+    align-self:flex-start;background:var(--limette);color:var(--anthrazit);
+    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    padding:4px 10px;border-radius:99px;
+  }
+  .dl h3{font-family:'More Sugar','Gochi Hand',cursive;text-transform:uppercase;font-weight:400;font-size:24px;line-height:1.2}
+  .dl p{font-size:14px;opacity:.9;flex:1}
+  .dl a{
+    margin-top:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--limette);color:var(--anthrazit);text-decoration:none;
+    font-weight:600;font-size:15px;padding:13px 18px;border-radius:12px;
+    transition:transform .15s;
+  }
+  .dl a:hover{transform:translateY(-2px)}
+
+  footer{
+    border-top:1px solid var(--rand);padding:28px 0 40px;
+    font-size:13px;color:#6b6b73;text-align:center;
+  }
+  footer a{color:var(--lila)}
+  footer .handle{
+    display:block;margin-top:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--lila);font-weight:500;font-size:12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">neurodiversleben · Kursbereich</div>
+    <h1>Dopamin statt <span class="mark">Disziplin</span></h1>
+    <p class="sub">Willkommen bei den Dopamiezen. Hier findest du alle Sessions und deine Materialien an einem Ort.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="welcome">
+    <h2>Schön, dass du da bist</h2>
+    <p>Du musst hier nichts in einem Rutsch durchziehen. Schau die Sessions in deinem Tempo, gern auch öfter, und hol dir das Workbook dazu, wenn du magst.</p>
+    <p>Wenn du eine Session abhakst, merkt sich diese Seite das auf deinem Gerät. Einfach so, ohne Druck.</p>
+    <div class="progress">
+      <div class="bar"><span id="bar"></span></div>
+      <span id="count">0 von 0</span>
+    </div>
+  </section>
+
+  <h2 class="section-title">Die <span class="mark">Sessions</span></h2>
+  <div id="sessions"></div>
+
+  <h2 class="section-title">Deine <span class="mark">Materialien</span></h2>
+  <div class="downloads">
+    <div class="dl">
+      <span class="tag">Workbook</span>
+      <h3>Dein Dopamin-Profil</h3>
+      <p>Alle Übungen aus dem Kurs zum Ausfüllen. Passt zu jeder Session, du kannst aber auch einfach drin herumspringen.</p>
+      <!-- Dateiname anpassen, falls dein PDF anders heißt -->
+      <a href="Workbook-Dein-Dopamin-Profil.pdf" download>↓ Workbook herunterladen</a>
+    </div>
+    <div class="dl alt">
+      <span class="tag">Bonus</span>
+      <h3>Ideen-Bibliothek</h3>
+      <p>Deine Sammlung an Ideen, wenn der Kopf leer ist und du trotzdem einen Anfang brauchst.</p>
+      <!-- Dateiname anpassen, falls dein PDF anders heißt -->
+      <a href="Ideen-Bibliothek.pdf" download>↓ Ideen-Bibliothek herunterladen</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Fragen zum Kurs oder Probleme mit einem Video? Schreib mir an
+    <a href="mailto:sabrina.u.geissler@icloud.com">sabrina.u.geissler@icloud.com</a>
+    <span class="handle">@neurodiversleben</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   HIER DIE VIDEOS EINTRAGEN
+   Bei "youtube" nur die Video-ID, also den Teil nach "v=" oder
+   nach "youtu.be/". Beispiel: https://youtu.be/AbC123xyZ -> "AbC123xyZ"
+   Leer lassen ("") = es steht "Video folgt" da.
+   ========================================================= */
+const SESSIONS = [
+  { nr: "Hallo", title: "Willkommen bei den Dopamiezen", youtube: "VlTxX_TvuH4" },
+  { nr: "1",     title: "Der falsche Schlüssel",        youtube: "R17vegrzgYw" },
+  { nr: "2",     title: "Wie dein Antrieb tickt",        youtube: "jDFHjx6uDdI" },
+  { nr: "3",     title: "Erst Platz, dann Sog",          youtube: "78QVICcNW14" },
+  { nr: "4",     title: "Anfangen",                      youtube: "cM9qChp7FrE" },
+  { nr: "5",     title: "Dranbleiben",                   youtube: "JituD1FLlhA" },
+  { nr: "6",     title: "Steuern",                       youtube: "KW2eZhH8f6U" },
+  { nr: "7",     title: "Dein Profil & Abschluss",       youtube: "uHWWsTiRpeY" },
+  { nr: "Bonus", title: "Schlaf & Erwachen",             youtube: "7sXRRZoOoqc" }
+];
+
+const STORE_KEY = "dsd-kurs-erledigt";
+function loadDone(){
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+  catch(e){ return {}; }
+}
+function saveDone(d){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch(e){}
+}
+let done = loadDone();
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function render(){
+  const box = document.getElementById("sessions");
+  box.innerHTML = SESSIONS.map((s, i) => {
+    const isBonus = s.nr === "Bonus";
+    const isWelcome = s.nr === "Hallo";
+    const label = isWelcome ? "Start" : isBonus ? "Bonus-Session" : "Session " + s.nr;
+    const video = s.youtube
+      ? `<button class="play" data-id="${esc(s.youtube)}" aria-label="${esc(label)} abspielen">
+           <span class="play-icon"></span>
+           <span class="play-hint">Mit dem Klick wird das Video von YouTube geladen.</span>
+         </button>`
+      : `<div class="pending">Video folgt</div>`;
+    return `
+      <article class="session">
+        <div class="session-head">
+          <div class="num ${isBonus || isWelcome ? "bonus" : ""}">${isWelcome ? "♥" : isBonus ? "+" : esc(s.nr)}</div>
+          <div class="text">
+            <div class="label">${esc(label)}</div>
+            <h3>${esc(s.title)}</h3>
+          </div>
+        </div>
+        <div class="video">${video}</div>
+        <label class="done">
+          <input type="checkbox" data-i="${i}" ${done[i] ? "checked" : ""}>
+          Hab ich geschaut
+        </label>
+      </article>`;
+  }).join("");
+
+  box.querySelectorAll("button.play").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.title = "Kursvideo";
+      btn.replaceWith(f);
+    });
+  });
+
+  box.querySelectorAll(".done input").forEach(cb => {
+    cb.addEventListener("change", () => {
+      done[cb.dataset.i] = cb.checked;
+      saveDone(done);
+      updateProgress();
+    });
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = SESSIONS.length;
+  const n = SESSIONS.filter((_, i) => done[i]).length;
+  document.getElementById("bar").style.width = (total ? n / total * 100 : 0) + "%";
+  document.getElementById("count").textContent = n + " von " + total;
+}
+
+render();
+</script>
+</body>
+</html>

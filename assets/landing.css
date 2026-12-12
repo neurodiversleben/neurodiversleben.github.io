@@ -116,3 +116,25 @@
 .lp-vergleich-kurz { font-weight: 600; color: var(--anthrazit) !important; }
 .lp-aktiv { outline: 3px solid var(--limette); outline-offset: -3px; }
 .lp-hier { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--limette); font-weight: 600; font-size: 15px; }
+
+/* Handy: kompaktere Schrift, mehr auf einen Blick */
+@media (max-width: 600px) {
+  .lp-hero .h1 { font-size: 30px; }
+  .lp-hero { padding-top: 28px; }
+  .lp-zwei .h2 { font-size: 25px; }
+  .lp-claim { font-size: 17px; }
+  .lp-text { font-size: 15.5px; gap: 12px; }
+  .lp-block { gap: 18px; padding-bottom: 52px; }
+  .lp-kachel h3, .lp-sessions h3 { font-size: 21px; }
+  .lp-nr { font-size: 28px; }
+  .lp-liste li { padding: 18px; }
+  .lp-checks li { padding: 12px 14px 12px 46px; font-size: 15px; }
+  .lp-checks li::before { left: 14px; top: 15px; }
+  .lp-zitat, .korridor-block { padding: 32px 22px; border-radius: 22px; }
+  .lp-zitat blockquote { font-size: 21px; }
+  .lp-zitat-text, .korridor-block p { font-size: 15px; }
+  .lp-kauf-band { padding: 32px 22px; border-radius: 22px; }
+  .lp-preis { font-size: 40px; }
+  .lp-form-titel { font-size: 24px; }
+  .lp-faq summary { padding: 14px 0; font-size: 15px; }
+}

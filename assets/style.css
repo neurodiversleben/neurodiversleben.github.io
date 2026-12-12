@@ -159,3 +159,18 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Handy: kompaktere Schrift, mehr auf einen Blick */
+@media (max-width: 600px) {
+  body { font-size: 15px; line-height: 1.6; }
+  .h1 { font-size: 30px; line-height: 1.12; }
+  .h2 { font-size: 23px; line-height: 1.15; }
+  h3 { font-size: 21px; }
+  .lead { font-size: 15.5px; line-height: 1.6; }
+  .card h4 { font-size: 22px; }
+  .preis { font-size: 24px; }
+  .ueber-text p { font-size: 16px; }
+  .newsletter-text h2 { font-size: 25px; }
+  .newsletter { padding: 36px 22px; }
+  .textseite h1 { font-size: 30px; }
+}
